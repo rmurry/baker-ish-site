@@ -116,7 +116,30 @@ const faqs = [
   ['How do the preorders work?', 'For holidays and special occasions, we will pre-design cakesicles and offer a variety box at a special price. These will be announced on social media, so make sure to follow!'],
 ]
 
+const getToday = () => {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Chicago',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date())
+  const get = (type) => parts.find((part) => part.type === type).value
+  return `${get('year')}-${get('month')}-${get('day')}`
+}
+
+// Holiday closure: both dates are inclusive.
+const holidayStart = '2026-12-21'
+const holidayEnd = '2027-01-03'
+const holidayMessage = 'Custom orders are unavailable December 21 through January 3. Please select another date.'
+
+const validateEventDate = (input) => {
+  input.min = getToday()
+  const blocked = input.value >= holidayStart && input.value <= holidayEnd
+  input.setCustomValidity(blocked ? holidayMessage : '')
+}
+
 function App() {
+  const today = getToday()
   const [menuOpen, setMenuOpen] = useState(false)
   const [openFaq, setOpenFaq] = useState(0)
 
@@ -151,6 +174,9 @@ function App() {
 
 const handleSubmit = async (e) => {
   e.preventDefault();
+  const eventDate = e.currentTarget.elements.namedItem('event-date');
+  validateEventDate(eventDate);
+  if (!eventDate.reportValidity()) return;
   setFormStatus('sending');
 
   const form = e.currentTarget;
@@ -446,8 +472,19 @@ const handleSubmit = async (e) => {
       id="event-date"
       name="event-date"
       type="date"
+      min={today}
+      onFocus={(e) => validateEventDate(e.currentTarget)}
+      onChange={(e) => {
+        validateEventDate(e.currentTarget)
+        e.currentTarget.reportValidity()
+      }}
       required
     />
+    {today <= holidayEnd && (
+      <span className="form-hint">
+        Holiday closure: December 21, 2026 – January 3, 2027. No custom orders during this time.
+      </span>
+    )}
   </div>
 
   <div className="form-field">
