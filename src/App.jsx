@@ -482,7 +482,7 @@ const handleSubmit = async (e) => {
     />
     {today <= holidayEnd && (
       <span className="form-hint">
-        Holiday closure: December 21, 2026 – January 3, 2027. No custom orders during this time.
+        Holiday closure: December 21, 2026 – December 29, 2026. No custom orders during this time.
       </span>
     )}
   </div>
