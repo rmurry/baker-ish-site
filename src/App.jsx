@@ -94,8 +94,6 @@ const preorderDetails = {
   pickupDate: 'Dec 20-21',
 }
 
-// Reuse existing gallery photos until you select release-specific images.
-const preorderPhotos = [gallerypre2]
 
 const flavors = [
   { name: 'Chocolate', note: 'Rich chocolate cake + smooth coating', accent: 'Chocolate' },
@@ -386,10 +384,13 @@ const handleSubmit = async (e) => {
             <span className={`preorder-status ${preorderOpen ? 'open' : 'closed'}`}>
               {preorderOpen ? 'Preorders Open' : 'Preorders Closed'}
             </span>
-            <div className="preorder-photos">
-              {preorderPhotos.map((photo, index) => (
-                <img key={index} src={photo} alt={`Baker-ish preorder cakesicles ${index + 1}`} loading="lazy" />
-              ))}
+            <div style={{ width: '100%', minWidth: 0, margin: '12px 0' }}>
+              <img
+                src={gallerypre2}
+                alt="Baker-ish holiday preorder cakesicles"
+                loading="lazy"
+                style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '12px' }}
+              />
             </div>
             <div className="preorder-price">
               ${preorderDetails.price}<span> / box of {preorderDetails.cakesiclesPerBox}</span>
