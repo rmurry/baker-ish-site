@@ -25,6 +25,8 @@ import galleryz1 from './assets/gallery/brown_butter_vanilla.png'
 import galleryz2 from './assets/gallery/cinnamon_streusel.png'
 import galleryz3 from './assets/gallery/pumpkin.png'
 
+import gallerypre2 from './assets/gallery/pre2.jpeg'
+
 const galleryImages = [
 
   {
@@ -88,12 +90,12 @@ const preorderDetails = {
   name: 'Baker-ish Preorder Box',
   price: 20,
   cakesiclesPerBox: 6,
-  flavors: 'Two of each of the following: Brown Butter Vanilla, Cinnamon Streusel, and Pumpkin',
-  pickupDate: 'Nov 24-25',
+  flavors: 'Two of each of the following: Brown Butter Butterscotch, Chocolate Peppermint, and Hot Chocolate',
+  pickupDate: 'Dec 20-21',
 }
 
 // Reuse existing gallery photos until you select release-specific images.
-const preorderPhotos = [galleryz1, galleryz2, galleryz3]
+const preorderPhotos = [gallerypre2]
 
 const flavors = [
   { name: 'Chocolate', note: 'Rich chocolate cake + smooth coating', accent: 'Chocolate' },
