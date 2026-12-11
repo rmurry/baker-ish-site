@@ -85,13 +85,13 @@ const galleryImages = [
 ]
 
 // Change to false when this preorder release is unavailable.
-const preorderOpen = false
+const preorderOpen = true
 const preorderDetails = {
   name: 'Baker-ish Preorder Box',
   price: 20,
   cakesiclesPerBox: 6,
   flavors: 'Two of each of the following: Brown Butter Butterscotch, Chocolate Peppermint, and Hot Chocolate',
-  pickupDate: 'Dec 20-21',
+  pickupDate: 'Dec 21-22',
 }
 
 
